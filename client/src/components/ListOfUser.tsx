@@ -1,5 +1,6 @@
-import { useQuery } from "@apollo/client/react";
+import { useQuery, useMutation } from "@apollo/client/react";
 import { GET_ALL_USERS } from "../graphql/Queries";
+import { DELETE_USER } from "../graphql/Mutations";
 
 type User = {
   getAllUsers: {
@@ -11,6 +12,15 @@ type User = {
 
 function ListOfUsers() {
   const { data, loading, error } = useQuery<User>(GET_ALL_USERS);
+  const [deleteUser] = useMutation(DELETE_USER);
+
+  const deleteUserById = (id: string) => {
+    deleteUser({
+      variables: {
+        id,
+      },
+    });
+  };
 
   if (loading) {
     return <p>Loading...</p>;
@@ -23,7 +33,12 @@ function ListOfUsers() {
   return (
     <ul>
       {data?.getAllUsers.map((user) => (
-        <li key={user.id}>{user.name}</li>
+        <li key={user.id}>
+          <span>
+            {user.name} / {user.username}
+          </span>
+          <button onClick={() => deleteUserById(user.id)}>Delete</button>
+        </li>
       ))}
     </ul>
   );

@@ -1,5 +1,5 @@
-import { useMutation } from "@apollo/client/react";
 import type { ChangeEvent } from "react";
+import { useMutation } from "@apollo/client/react";
 
 import { CREATE_USER } from "../graphql/Mutations";
 

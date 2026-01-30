@@ -175,11 +175,29 @@ export default App;
 **_Mutation_**
 
 ```ts
+//Mutations.ts
 import { gql } from "@apollo/client";
 
 export const CREATE_USER = gql`
   mutation createUser($name: String!, $username: String!, $password: String!) {
     createUser(name: $name, username: $username, password: $password) {
+      id
+      name
+      username
+    }
+  }
+`;
+```
+
+**_Query_**
+
+```ts
+//Queries.ts
+import { gql } from "@apollo/client";
+
+export const GET_ALL_USERS = gql`
+  query getAllUsers {
+    getAllUsers {
       id
       name
       username
@@ -197,6 +215,25 @@ The `useQuery` React hook is the primary API for executing queries in a non-susp
 To execute a query, you first call useQuery within a React component and pass it the query you want to execute, like so:
 
 ```ts
+import { useQuery } from "@apollo/client";
+
+import { GET_ALL_USERS } from "../graphql/Queries";
+
+function App() {
+  const { loading, error, data } = useQuery(GET_ALL_USERS);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error :(</p>;
+  return (
+    <ul>
+      {data?.getAllUsers.map((user) => (
+        <li key={user.id}>
+          <span>{user.name} / {user.username}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 ```
 
 ### useMutation
