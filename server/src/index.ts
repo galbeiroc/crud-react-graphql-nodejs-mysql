@@ -8,6 +8,7 @@ import cors from "cors";
 import { DataSource } from "typeorm";
 
 import { schema } from "./Schema";
+import { Users} from "./Entities/Users";
 
 const main = async () => {
   const AppDataSource = new DataSource({
@@ -17,7 +18,7 @@ const main = async () => {
     password: process.env.MYSQL_PASSWORD,
     logging: true,
     synchronize: false,
-    entities: [],
+    entities: [Users],
   });
   await AppDataSource.initialize();
 
