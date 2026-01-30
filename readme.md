@@ -188,6 +188,17 @@ export const CREATE_USER = gql`
 `;
 ```
 
+### useQuery
+
+The `useQuery` React hook is the primary API for executing queries in a non-suspenseful Apollo application (for information about using Apollo Client with suspenseful React, see [Suspense](https://www.apollographql.com/docs/react/data/suspense)).
+
+`const { loading, error, data } = useQuery(GET_DOGS);`
+
+To execute a query, you first call useQuery within a React component and pass it the query you want to execute, like so:
+
+```ts
+```
+
 ### useMutation
 
 The `useMutation` React hook is the primary API for executing mutations in an Apollo application.

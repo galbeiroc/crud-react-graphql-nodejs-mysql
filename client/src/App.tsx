@@ -2,6 +2,7 @@ import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
 
 import CreateUserForm from "./components/CreateUserForm";
+import ListOfUsers from "./components/ListOfUser";
 
 function App() {
   const client = new ApolloClient({
@@ -14,6 +15,7 @@ function App() {
       <div>
         <h1>Users</h1>
         <CreateUserForm />
+        <ListOfUsers />
       </div>
     </ApolloProvider>
   );

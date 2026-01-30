@@ -28,7 +28,7 @@ function CreateUserForm() {
   }
 
   return (
-    <>
+    <div>
       <h2>Create User</h2>
       <form onSubmit={handleSubmit} className="create-user-form">
         <div className="form-input">
@@ -48,7 +48,7 @@ function CreateUserForm() {
 
         <button type="submit">Create User</button>
       </form>
-    </>
+    </div>
   );
 }
 
