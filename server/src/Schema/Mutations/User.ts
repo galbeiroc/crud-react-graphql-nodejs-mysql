@@ -1,6 +1,7 @@
 import { GraphQLID, GraphQLString } from "graphql";
 
 import { UserType } from "../TypeDefs/User";
+import { MessageType } from "../TypeDefs/Message";
 import { Users } from "../../Entities/Users";
 import { IUser } from "../Queries/User";
 
@@ -23,7 +24,7 @@ export const CREATE_USER = {
 };
 
 export const UPDATE_PASSWORD = {
-  type: UserType,
+  type: MessageType,
   args: {
     username: { type: GraphQLString },
     oldPassword: { type: GraphQLString },
@@ -32,22 +33,30 @@ export const UPDATE_PASSWORD = {
   async resolve(parent: any, args: TNewPassword) {
     const { username, oldPassword, newPassword } = args;
     const user = await Users.findOne({ where: { username } });
-    const userPassword = user?.password;
+    if (!user) {
+      throw new Error("User not found");
+    }
+
+    const userPassword = user.password;
 
     if (userPassword === oldPassword) {
-      return await Users.update({ username }, { password: newPassword });
+      await Users.update({ username }, { password: newPassword });
+
+      return { success: true, message: "Password Updated" };
     } else {
-      throw new Error("Password Incorrect");
+      throw new Error("Password does not match");
     }
   },
 };
 
 export const DELETE_USER = {
-  type: UserType,
+  type: MessageType,
   args: { id: { type: GraphQLID } },
   async resolve(parent: any, args: Pick<IUser, "id">) {
     const id = args.id;
     await Users.delete(id);
+
+    return { success: true, message: "User Deleted" };
   },
 };
 
@@ -66,7 +75,8 @@ mutation {
 UPDATE
 mutation {
   updatePassword(username: "galbeiroc", oldPassword: "paswword", newPassword: "abc") {
-    id
+    success
+    message
   }
 }
  */
@@ -75,7 +85,8 @@ mutation {
 DELETE
 mutation {
   deleteUser(id: "2") {
-    id
+    success
+    message
   }
 }
  */
