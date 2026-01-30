@@ -3,18 +3,21 @@ dotenv.config();
 
 import express from "express";
 import { createHandler } from "graphql-http/lib/use/express";
+import { ruruHTML } from "ruru/server";
 import cors from "cors";
 import { DataSource } from "typeorm";
+
+import { schema } from "./Schema";
 
 const main = async () => {
   const AppDataSource = new DataSource({
     type: "mysql",
     database: "GraphqlCRUD",
     username: "root",
-    password: process.env.MYSQL_PASWWORD,
+    password: process.env.MYSQL_PASSWORD,
     logging: true,
     synchronize: false,
-    entities: []
+    entities: [],
   });
   await AppDataSource.initialize();
 
@@ -22,14 +25,20 @@ const main = async () => {
 
   app.use(cors());
   app.use(express.json());
-  /* app.use(
+  app.use(
     "/graphql",
     createHandler({
       schema,
     }),
-  ); */
+  );
+
+  app.get("/", (_req, res) => {
+    res.type("html");
+    res.end(ruruHTML({ endpoint: "/graphql" }));
+  });
+
   app.listen(4000, () => {
-    console.log("server started on localhost:4000");
+    console.log("API started on http://localhost:4000");
   });
 };
 
