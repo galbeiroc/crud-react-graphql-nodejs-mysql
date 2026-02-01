@@ -31,16 +31,19 @@ function ListOfUsers() {
   }
 
   return (
-    <ul>
-      {data?.getAllUsers.map((user) => (
-        <li key={user.id}>
-          <span>
-            {user.name} / {user.username}
-          </span>
-          <button onClick={() => deleteUserById(user.id)}>Delete</button>
-        </li>
-      ))}
-    </ul>
+    <div className="content-list">
+      <h2>List of Users</h2>
+      <ul className="list-user">
+        {data?.getAllUsers.map((user) => (
+          <li key={user.id} className="list-item-user">
+            <span>
+              {user.name} / {user.username}
+            </span>
+            <button onClick={() => deleteUserById(user.id)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

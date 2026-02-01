@@ -30,13 +30,13 @@ function UpdatePassword() {
   return (
     <div>
       <h2>Update Password</h2>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="create-user-form">
         <div className="form-input">
           <label>Username:</label>
           <input type="text" name="username" placeholder="username" />
         </div>
         <div className="form-input">
-          <label>Old Password</label>
+          <label>Old Password:</label>
           <input
             type="text"
             name="oldPassword"
@@ -44,7 +44,7 @@ function UpdatePassword() {
           />
         </div>
         <div className="form-input">
-          <label>New Password</label>
+          <label>New Password:</label>
           <input type="text" name="newPassword" placeholder="New Password" />
         </div>
         <button type="submit">Update Password</button>
