@@ -3,6 +3,7 @@ import { ApolloProvider } from "@apollo/client/react";
 
 import CreateUserForm from "./components/CreateUserForm";
 import ListOfUsers from "./components/ListOfUser";
+import UpdatePassword from "./components/UpdatePassword";
 
 function App() {
   const client = new ApolloClient({
@@ -16,6 +17,7 @@ function App() {
         <h1>Users</h1>
         <CreateUserForm />
         <ListOfUsers />
+        <UpdatePassword />
       </div>
     </ApolloProvider>
   );
